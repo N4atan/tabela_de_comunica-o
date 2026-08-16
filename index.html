@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/combine/npm/daisyui@5/base/svg.css,npm/daisyui@5/base/rootcolor.css,npm/daisyui@5/base/scrollbar.css,npm/daisyui@5/base/rootscrollgutter.css,npm/daisyui@5/base/properties.css,npm/daisyui@5/base/rootscrolllock.css,npm/daisyui@5/base/reset.css,npm/daisyui@5/components/mask.css,npm/daisyui@5/components/select.css,npm/daisyui@5/components/input.css,npm/daisyui@5/components/card.css,npm/daisyui@5/components/fab.css,npm/daisyui@5/components/radio.css,npm/daisyui@5/components/button.css,npm/daisyui@5/components/menu.css,npm/daisyui@5/components/textarea.css,npm/daisyui@5/components/tooltip.css,npm/daisyui@5/components/link.css,npm/daisyui@5/components/toggle.css,npm/daisyui@5/components/modal.css,npm/daisyui@5/components/skeleton.css,npm/daisyui@5/components/fileinput.css,npm/daisyui@5/utilities/typography.css,npm/daisyui@5/theme/light.css"
+        rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+
+</head>
+
+<body>
+
+    <div class="grid grid-cols-3 lg:grid-cols-4 w-full p-5 gap-4" id="grid-container">
+
+    </div>
+
+
+
+
+
+    <script>
+        // const texto = "Olá, este é um teste de voz.";
+        // const utterance = new SpeechSynthesisUtterance(texto);
+        // utterance.lang = "pt-BR"; // Define o idioma para português
+        // window.speechSynthesis.speak(utterance);  /*
+
+        const options = [
+            { img_url: "https://www.psicologoeterapia.com.br/wp-content/uploads/aprenda-dizer-sim.png", icon: '✅', text: 'Sim' },
+            { img_url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNA36dQwAwHLGMYQ3EuaWgluXvX4fYPmTPrWI9inL3tEIXfNuIWAEgSOr-&s=10", icon: '❌', text: 'Não' },
+            { img_url: "https://www.taqi.com.br/ccstore/v1/images/?source=/file/v4157072583363720266/products/183604.00.639089326197475614-vaso-sanitario-caixa-deca-flex-branco-kit.jpg&height=1000&width=1000&quality=0.9", icon: '🚽', text: 'Banheiro' },
+            { img_url: "https://media.falabella.com/sodimacBR/887522_1/public", icon: '🚿', text: 'Banho' },
+            { img_url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEN4pOXBG8tgAaGFUpi864vyf56TqZmGvrXJf7UCRwNA&s=10", icon: '🩹', text: 'Dor' },
+            { img_url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZI1UeNgbCqNelrSyd5zT9HK-IpF5_GRjL0UZG5GAq8w&s=10", icon: '🥛', text: 'água' },
+            { img_url: "https://pat.feldman.com.br/wp-content/uploads/2012/01/comida-caseira.jpg", icon: '🍽', text: 'Comida' },
+        ]
+
+        function textToSpech(text) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'pt-BR';
+            utterance.volume = 1;
+            utterance.rate = 0.8;
+            utterance.pitch = 1.2;
+
+            window.speechSynthesis.speak(utterance)
+        }
+
+
+        function createOption(img_url, icon, text) {
+            return `
+        
+            <div class="card bg-base-100 w-96 h-56 shadow-sm w-full border border-primary cursor-pointer transition-all duration-300 hover:shadow-md hover:-translate-y-2 focus:-translate-y-2" role="button" onclick="textToSpech('${text}')" >
+                <figure>
+                    <img
+                        src=${img_url}
+                        alt=${text} 
+                        class='object-fill'
+                        />
+                </figure>
+
+                <div class="card-body flex flex-col items-center justify-center ">
+                    <p class="text-xl md:text-3xl font-bold uppercase" >
+                        ${icon}
+                        ${text}
+                    </p>
+                </div>
+            </div>
+
+                `
+        }
+
+        const gridContainer = document.getElementById("grid-container");
+
+        options.map(op => {
+            gridContainer.insertAdjacentHTML('beforeend', createOption(op.img_url, op.icon, op.text))
+        })
+
+
+    </script>
+
+
+</body>
+
+</html>
