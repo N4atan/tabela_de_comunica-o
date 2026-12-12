@@ -4,85 +4,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Health</title>
+    <title>Document</title>
 
     <link
         href="https://cdn.jsdelivr.net/combine/npm/daisyui@5/base/svg.css,npm/daisyui@5/base/rootcolor.css,npm/daisyui@5/base/scrollbar.css,npm/daisyui@5/base/rootscrollgutter.css,npm/daisyui@5/base/properties.css,npm/daisyui@5/base/rootscrolllock.css,npm/daisyui@5/base/reset.css,npm/daisyui@5/components/mask.css,npm/daisyui@5/components/select.css,npm/daisyui@5/components/input.css,npm/daisyui@5/components/card.css,npm/daisyui@5/components/fab.css,npm/daisyui@5/components/radio.css,npm/daisyui@5/components/button.css,npm/daisyui@5/components/menu.css,npm/daisyui@5/components/textarea.css,npm/daisyui@5/components/tooltip.css,npm/daisyui@5/components/link.css,npm/daisyui@5/components/toggle.css,npm/daisyui@5/components/modal.css,npm/daisyui@5/components/skeleton.css,npm/daisyui@5/components/fileinput.css,npm/daisyui@5/utilities/typography.css,npm/daisyui@5/theme/light.css"
         rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
-
 </head>
 
-<body>
 
-    <div class="grid grid-cols-3 lg:grid-cols-4 w-full p-5 gap-4" id="grid-container">
+
+<body>
+    <section class="grid grid-cols-3 lg:grid-cols-4 w-full p-5 gap-4" id="grid-container">
+
+
+    </section>
+
+    <div class="p-5" id="container-error">
+
 
     </div>
 
 
-
-
-
     <script>
-        // const texto = "Olá, este é um teste de voz.";
-        // const utterance = new SpeechSynthesisUtterance(texto);
-        // utterance.lang = "pt-BR"; // Define o idioma para português
-        // window.speechSynthesis.speak(utterance);  /*
+        const pranchaDeComunicacao = [
+            {
+                label: "SIM",
+                phrase: "Sim.",
+                emoji: "✅",
+                color: "bg-green-100 border-green-600 text-slate-900"
+            },
+            {
+                label: "NÃO",
+                phrase: "Não.",
+                emoji: "❌",
+                color: "bg-red-100 border-red-600 text-slate-900"
+            },
+            {
+                label: "AJUDA",
+                phrase: "Preciso de ajuda!",
+                emoji: "🆘",
+                color: "bg-red-600 border-red-900 text-white"
+            },
+            {
+                label: "ÁGUA",
+                phrase: "Quero água.",
+                emoji: "💧",
+                color: "bg-sky-100 border-sky-600 text-slate-900"
+            },
+            {
+                label: "COMIDA",
+                phrase: "Estou com fome, quero comer.",
+                emoji: "🍽️",
+                color: "bg-amber-100 border-amber-500 text-slate-900"
+            },
+            {
+                label: "BANHEIRO",
+                phrase: "Preciso ir ao banheiro.",
+                emoji: "🚽",
+                color: "bg-teal-100 border-teal-600 text-slate-900"
+            },
+            {
+                label: "DOR",
+                phrase: "Estou sentindo dor.",
+                emoji: "🤕",
+                color: "bg-purple-100 border-purple-600 text-slate-900"
+            },
+            {
+                label: "REMÉDIO",
+                phrase: "Preciso tomar remédio.",
+                emoji: "💊",
+                color: "bg-pink-100 border-pink-600 text-slate-900"
+            },
+            {
+                label: "BANHO",
+                phrase: "Quero tomar banho.",
+                emoji: "🚿",
+                color: "bg-blue-100 border-blue-600 text-slate-900"
+            },
+            {
+                label: "DORMI", // ou "DORMIR"
+                phrase: "Estou com sono, quero dormir.",
+                emoji: "🛏️",
+                color: "bg-indigo-100 border-indigo-600 text-slate-900"
+            },
+            {
+                label: "FRIO",
+                phrase: "Estou com frio.",
+                emoji: "🥶",
+                color: "bg-cyan-100 border-cyan-600 text-slate-900"
+            },
+            {
+                label: "CALOR",
+                phrase: "Estou com calor.",
+                emoji: "🥵",
+                color: "bg-orange-100 border-orange-500 text-slate-900"
+            }
+        ];
 
-        const options = [
-            { img_url: "https://www.psicologoeterapia.com.br/wp-content/uploads/aprenda-dizer-sim.png", icon: '✅', text: 'Sim' },
-            { img_url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNA36dQwAwHLGMYQ3EuaWgluXvX4fYPmTPrWI9inL3tEIXfNuIWAEgSOr-&s=10", icon: '❌', text: 'Não' },
-            { img_url: "https://www.taqi.com.br/ccstore/v1/images/?source=/file/v4157072583363720266/products/183604.00.639089326197475614-vaso-sanitario-caixa-deca-flex-branco-kit.jpg&height=1000&width=1000&quality=0.9", icon: '🚽', text: 'Banheiro' },
-            { img_url: "https://media.falabella.com/sodimacBR/887522_1/public", icon: '🚿', text: 'Banho' },
-            { img_url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEN4pOXBG8tgAaGFUpi864vyf56TqZmGvrXJf7UCRwNA&s=10", icon: '🩹', text: 'Dor' },
-            { img_url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZI1UeNgbCqNelrSyd5zT9HK-IpF5_GRjL0UZG5GAq8w&s=10", icon: '🥛', text: 'água' },
-            { img_url: "https://pat.feldman.com.br/wp-content/uploads/2012/01/comida-caseira.jpg", icon: '🍽', text: 'Comida' },
-        ]
 
-        function textToSpech(text) {
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'pt-BR';
-            utterance.volume = 1;
-            utterance.rate = 0.8;
-            utterance.pitch = 1.2;
+        function mostrarErro(mensagem) {
+            const containerError = document.getElementById("container-error");
+            if (!containerError) return;
 
-            window.speechSynthesis.speak(utterance)
+            containerError.innerHTML = `
+            <div role="alert" class="alert alert-error bg-red-100 border border-red-600 text-red-900 p-4 rounded-lg mb-4 flex items-center gap-2">
+                <span>⚠️</span>
+                <span class="font-semibold">${mensagem}</span>
+            </div>
+            `;
+        }
+
+        function limparErro() {
+            const containerError = document.getElementById("container-error");
+            if (containerError) {
+                containerError.innerHTML = "";
+            }
+        }
+
+        function falarComDiagnostico(texto) {
+            // 1. Checa se o navegador suporta a API
+            if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+                mostrarErro("Este navegador não suporta leitura em voz alta.");
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+
+            const fala = new SpeechSynthesisUtterance(texto);
+            fala.lang = "pt-BR";
+
+            // 2. Limpa qualquer erro anterior se a fala iniciar com sucesso
+            fala.onstart = () => {
+                
+            };
+
+            // 3. Exibe uma mensagem amigável no #container-error se falhar
+            fala.onerror = (evento) => {
+                if (evento.error === "canceled" || evento.error === "interrupted") return;
+
+                const mensagensDeErro = {
+                    "not-allowed": "Áudio bloqueado pelo navegador. Clique na tela para liberar.",
+                    "language-unavailable": "Voz em português (pt-BR) não encontrada neste dispositivo.",
+                    "voice-unavailable": "A voz selecionada não está disponível.",
+                    "network": "Sem conexão para carregar a voz online do navegador.",
+                    "synthesis-failed": "Falha no sistema de áudio do dispositivo."
+                };
+
+                const textoErro = mensagensDeErro[evento.error] || `Erro ao reproduzir áudio (${evento.error}).`;
+                mostrarErro(textoErro);
+            };
+
+            window.speechSynthesis.speak(fala);
+            
         }
 
 
-        function createOption(img_url, icon, text) {
+
+
+
+        function createOption(op) {
             return `
         
-            <div class="card bg-base-100 w-96 h-56 shadow-sm w-full border border-primary cursor-pointer transition-all duration-300 hover:shadow-md hover:-translate-y-2 focus:-translate-y-2" role="button" onclick="textToSpech('${text}')" >
-                <figure>
-                    <img
-                        src=${img_url}
-                        alt=${text} 
-                        class='object-fill'
-                        />
-                </figure>
-
-                <div class="card-body flex flex-col items-center justify-center ">
-                    <p class="text-xl md:text-3xl font-bold uppercase" >
-                        ${icon}
-                        ${text}
-                    </p>
+           <button 
+                type="button"
+                class="card card-border ${op.color} cursor-pointer active:scale-95 transition-transform w-full"
+                onclick="falarComDiagnostico('${op.phrase.replace(/'/g, "\\'")}')"
+            >
+                <div class="card-body flex justify-center items-center gap-4 text-6xl">
+                    <span aria-hidden="true">${op.emoji}</span>
+                    <span class="card-title">${op.label}</span>
                 </div>
-            </div>
+            </button>
 
                 `
         }
 
         const gridContainer = document.getElementById("grid-container");
-
-        options.map(op => {
-            gridContainer.insertAdjacentHTML('beforeend', createOption(op.img_url, op.icon, op.text))
-        })
-
+        gridContainer.innerHTML = pranchaDeComunicacao.map(createOption).join("");
 
     </script>
-
 
 </body>
 
